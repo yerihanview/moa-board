@@ -57,9 +57,9 @@
 
 ## 3. GitHub에 올리기
 
-- [ ] [Claude] 저장소 공개/비공개 상태와 푸시 권한 확인 (`gh repo view`)
-- [ ] [Claude] 커밋에 비밀키가 없는지 확인 (공개 anon 키만 허용)
-- [ ] [Claude] 변경 사항 커밋 후 `git push origin main` ← 올리기 전에 한 번 더 물어봅니다
+- [x] [Claude] 저장소 공개/비공개 상태와 푸시 권한 확인 (`gh repo view`)
+- [x] [Claude] 커밋에 비밀키가 없는지 확인 (공개 anon 키만 허용)
+- [x] [Claude] 변경 사항 커밋 후 `git push origin main` (c020336, 저장소는 공개)
 
 > ⏸ **멈춤 4 — GitHub 확인**
 
@@ -67,7 +67,7 @@
 
 ## 4. Cloudflare Workers에 배포
 
-- [ ] [Claude] 배포 설정 파일 추가: `wrangler.jsonc` (정적 파일 폴더 지정), `.assetsignore` (`.git`, `*.md`, `*.sql` 등 제외)
+- [x] [Claude] 배포 설정 파일 추가: `wrangler.jsonc` (정적 파일 폴더 지정), `.assetsignore` (`.git`, `*.md`, `*.sql` 등 제외)
 - [ ] [사용자] Aside에서 dash.cloudflare.com **가입/로그인** (비밀번호는 직접 입력)
 - [ ] [사용자] **Workers & Pages → Create → Import a repository(GitHub 연결)** 로 `moa-board` 저장소를 선택하고, GitHub의 Cloudflare 앱 설치 **허용** 버튼 누르기 (Claude가 그 화면까지 열어 줍니다)
 - [ ] [사용자] 설정 화면에서 Claude가 알려 주는 값 입력 (빌드 명령은 비움, 배포 명령은 `npx wrangler deploy`) — **수업 자료에 다른 값이 있으면 수업 값이 우선**
