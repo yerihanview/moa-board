@@ -1,0 +1,4 @@
+project_id = "moa-board"
+
+[auth.email]
+enable_confirmations = false
