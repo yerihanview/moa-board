@@ -2,6 +2,12 @@
 
 보드 주인이 보드를 만들고, 보드에 카드(이름·내용·사진·색)를 붙입니다. 계정·보드·카드는 Supabase(인터넷 데이터베이스)에 저장되어, 보드 링크를 아는 사람은 어느 기기에서든 같은 보드를 보고 카드를 붙일 수 있습니다. 다른 사람이 카드를 붙이거나 지우면 새로고침 없이 보드에 나타납니다.
 
+## 배포
+
+- 주소: https://moa-board.yerihan.workers.dev
+- 코드는 GitHub(`yerihanview/moa-board`) `main`에 올리면 Cloudflare Workers가 자동으로 다시 배포합니다.
+- 데이터는 Supabase 프로젝트 `moa-board`에 있습니다. 자세한 순서와 체크리스트는 `DEPLOY.md`.
+
 ## 파일
 
 | 파일 | 하는 일 |

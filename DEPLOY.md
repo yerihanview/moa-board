@@ -43,13 +43,13 @@
 
 ## 2. 코드를 Supabase로 바꾸기
 
-- [ ] [Claude] `app.js`: 가입·로그인·로그아웃·현재 사용자를 Supabase Auth로 교체
-- [ ] [Claude] `app.js`: 보드·카드 읽기/쓰기를 Supabase DB로 교체
+- [x] [Claude] `app.js`: 가입·로그인·로그아웃·현재 사용자를 Supabase Auth로 교체
+- [x] [Claude] `app.js`: 보드·카드 읽기/쓰기를 Supabase DB로 교체
 - [x] [Claude] 사진은 지금처럼 브라우저에서 줄인 뒤 카드에 함께 저장 (Storage 사용 안 함)
 - [x] [Claude] 다른 탭 실시간 반영을 Supabase Realtime으로 교체
 - [x] [Claude] "이 브라우저에만 저장됩니다" 안내와 README의 한계 문구 수정
 - [x] [Claude] 접근 규칙 점검: 로그인 없이 보드 만들기 거부, 없는 보드에 카드 거부, 읽기 허용
-- [ ] [사용자] 내 컴퓨터(http://localhost:8080)에서 가입 → 보드 만들기 → 카드 붙이기 → 다른 탭/기기에서 보드 링크 열기 (Claude가 가입 화면까지 열어 줍니다. 비밀번호는 직접 입력)
+- [x] [사용자] 내 컴퓨터(http://localhost:8080)에서 가입 → 보드 만들기 → 카드 붙이기 → 다른 탭/기기에서 보드 링크 열기 (Claude가 가입 화면까지 열어 줍니다. 비밀번호는 직접 입력)
 
 > ⏸ **멈춤 3 — 로컬 동작 확인**
 
@@ -68,10 +68,10 @@
 ## 4. Cloudflare Workers에 배포
 
 - [x] [Claude] 배포 설정 파일 추가: `wrangler.jsonc` (정적 파일 폴더 지정), `.assetsignore` (`.git`, `*.md`, `*.sql` 등 제외)
-- [ ] [사용자] Aside에서 dash.cloudflare.com **가입/로그인** (비밀번호는 직접 입력)
-- [ ] [사용자] **Workers & Pages → Create → Import a repository(GitHub 연결)** 로 `moa-board` 저장소를 선택하고, GitHub의 Cloudflare 앱 설치 **허용** 버튼 누르기 (Claude가 그 화면까지 열어 줍니다)
-- [ ] [사용자] 설정 화면에서 Claude가 알려 주는 값 입력 (빌드 명령은 비움, 배포 명령은 `npx wrangler deploy`) — **수업 자료에 다른 값이 있으면 수업 값이 우선**
-- [ ] [Claude] 배포가 끝나면 발급된 주소(`*.workers.dev`) 확인
+- [x] [사용자] dash.cloudflare.com **가입/로그인** (비밀번호는 직접 입력)
+- [x] [사용자] **Workers & Pages → Create → Import a repository(GitHub 연결)** 로 `moa-board` 저장소를 선택하고, GitHub의 Cloudflare 앱 설치 **허용** 버튼 누르기 (Claude가 그 화면까지 열어 줍니다)
+- [x] [사용자] 설정 화면에서 Claude가 알려 주는 값 입력 (빌드 명령은 비움, 배포 명령은 `npx wrangler deploy`) — **수업 자료에 다른 값이 있으면 수업 값이 우선**
+- [x] [Claude] 배포가 끝나면 발급된 주소(`*.workers.dev`) 확인 → https://moa-board.yerihan.workers.dev (6개 파일 업로드)
 
 > ⏸ **멈춤 5 — 배포 주소 확인**
 
@@ -79,10 +79,10 @@
 
 ## 5. 같이 쓰는지 확인
 
-- [ ] [Claude] 배포 주소에서 첫 화면·CSS·스크립트가 정상 로드되는지 확인
+- [x] [Claude] 배포 주소에서 첫 화면·CSS·스크립트가 정상 로드되는지 확인 (`/DEPLOY.md`, `/supabase.sql`, `/.git/config` 등은 404로 비공개 확인)
 - [ ] [사용자] **다른 기기(휴대폰 등)나 시크릿 창**에서 같은 주소를 열어, 내가 만든 보드 링크가 보이고 카드를 붙일 수 있는지 확인
 - [ ] [Claude] 보드 주인만 카드를 지울 수 있는지 확인
-- [ ] [Claude] README에 배포 주소와 업데이트 방법 기록
+- [x] [Claude] README에 배포 주소와 업데이트 방법 기록
 
 > ⏸ **멈춤 6 — 완료**
 
