@@ -111,5 +111,6 @@ GitHub에 푸시하면 Cloudflare가 자동으로 다시 배포합니다 (연결
 
 - 이 대화에서 `supabase projects api-keys` 출력에 `service_role` 키가 한 번 노출됨(저장·커밋은 하지 않음). 안심이 안 되면 Supabase → Project Settings → API Keys 에서 재발급
 - DB 비밀번호는 내 컴퓨터의 사용자 폴더 안 `.moa-board\db-password.txt` 에 저장(저장소 밖)
+- Supabase Advisors 점검: 접근 규칙의 `auth.uid()`를 `(select auth.uid())`로 바꾸고 `boards.owner` 색인 추가로 성능 경고 4개+참고 1개 해결. 남은 경고 1개(유출 비밀번호 차단)는 Pro 플랜 전용이라 그대로 둠
 - 사진은 이미 브라우저에서 작게 줄여(JPEG 70%) 저장하고 있어서 Supabase Storage 버킷은 만들지 않고 카드 테이블에 글자로 저장하기로 함 → [사용자] 할 일 1개 감소. 사진이 많아지면 나중에 Storage로 옮기기
 - 보드·카드는 링크를 아는 사람 누구나 읽을 수 있고(`select using (true)`), 카드는 로그인 없이 붙일 수 있음. 보드 목록 API를 아는 사람은 모든 보드를 열람할 수 있다는 한계가 있음(수업용으로 허용)
