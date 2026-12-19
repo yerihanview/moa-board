@@ -15,7 +15,7 @@
   <header class="topbar-wrap">
     <div class="wrap topbar">
       <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>모아보드</a>
-      <a class="btn btn-sm" href="login.html">로그인</a>
+      <a class="btn btn-sm" id="nav-auth" href="login.html">로그인</a>
     </div>
   </header>
 
@@ -26,7 +26,7 @@
         <h1>링크 하나로<br>모두의 생각을<br><span class="mark">한 판에.</span></h1>
         <p class="lead">보드를 만들고 링크를 나눠 주세요. 링크를 받은 사람은 가입 없이 폰으로 카드를 붙이고, 붙인 카드는 모두의 화면에 바로 나타납니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="login.html">보드 만들기
+          <a class="btn btn-primary btn-lg" data-start href="login.html">보드 만들기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-lg" href="#features">어떻게 쓰나요</a>
@@ -85,7 +85,7 @@
           <h2>첫 보드를 만들어 보세요</h2>
           <p>이메일로 가입하면 바로 시작합니다.</p>
         </div>
-        <a class="btn btn-lime btn-lg" href="login.html">보드 만들기</a>
+        <a class="btn btn-lime btn-lg" data-start href="login.html">보드 만들기</a>
       </div>
     </section>
   </main>
@@ -94,5 +94,15 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+  <script>
+    // 이미 로그인한 사람에게는 「로그인」 대신 「내 보드」를 보여 주고, 시작 버튼은 바로 대시보드로 보낸다
+    currentUser().then(user => {
+      if (!user) return;
+      const nav = document.getElementById("nav-auth");
+      nav.textContent = "내 보드";
+      nav.href = "dashboard.html";
+      document.querySelectorAll("[data-start]").forEach(a => { a.href = "dashboard.html"; });
+    });
+  </script>
 </body>
 </html>
